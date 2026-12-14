@@ -1,6 +1,7 @@
 package com.gildedrose;
 
 class GildedRose {
+    private static final String FRESH_FISH = "Fresh Fish";
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
@@ -38,9 +39,13 @@ class GildedRose {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
+        } else if (item.name.equals(FRESH_FISH)) {
+            decreaseQuality(item, hasPassedSellByDate(item) ? item.quality : 3);
+            
         } else {
             decreaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         }
+
     }
 
     private void updateBackstagePass(Item item) {
