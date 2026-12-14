@@ -16,5 +16,6 @@ public class EmailSender {
                     "No mail server: " + MAIL_SERVER_VARIABLE + " is only set on the inn's computer");
         }
         throw new IllegalStateException("Could not connect to " + server);
+        
     }
 }
